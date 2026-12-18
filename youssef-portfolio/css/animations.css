@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Motion. Only transform and opacity are animated (GPU friendly).
+   Looping effects pause while the hero is off screen (js/animations.js sets data-live).
+   ========================================================================== */
+
+/* ---------- Page-load entrance (hero) ---------- */
+.rise {
+  animation: rise 1s cubic-bezier(0.16, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 110ms + 150ms);
+}
+.fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.16, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 110ms + 150ms);
+}
+.hero-tag .w {
+  animation: fade-up 0.8s cubic-bezier(0.16, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 120ms + 700ms);
+}
+@keyframes rise {
+  from {
+    transform: translate3d(0, 110%, 0);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+/* ---------- Scroll reveal (class "js" is added by an inline script, so no-JS visitors still see everything) ---------- */
+.js .reveal {
+  opacity: 0;
+}
+.js .reveal.in {
+  animation: reveal-up 0.85s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 80ms);
+}
+.js .reveal[data-anim="left"].in {
+  animation-name: reveal-left;
+}
+.js .reveal[data-anim="right"].in {
+  animation-name: reveal-right;
+}
+.js .reveal[data-anim="fade"].in {
+  animation-name: reveal-fade;
+}
+.js .reveal[data-anim="zoom"].in {
+  animation-name: reveal-zoom;
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    translate: -40px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    translate: 40px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes reveal-zoom {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.js .reveal.in .gen .bar,
+.js .gen.reveal.in .bar {
+  animation: bar-grow 0.9s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 80ms + 250ms);
+}
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* ---------- Hero ambience ---------- */
+.grid-fx {
+  animation: grid-move 9s linear infinite;
+}
+@keyframes grid-move {
+  to {
+    transform: translate3d(56px, 56px, 0);
+  }
+}
+.blob {
+  animation: drift 24s ease-in-out infinite alternate;
+}
+.blob.b2 {
+  animation-duration: 30s;
+  animation-direction: alternate-reverse;
+}
+.blob.b3 {
+  animation-duration: 36s;
+}
+@keyframes drift {
+  to {
+    transform: translate3d(-3rem, 2.5rem, 0) scale(1.12);
+  }
+}
+.dot {
+  animation: float var(--t) ease-in-out var(--dl) infinite alternate;
+}
+@keyframes float {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+  to {
+    transform: translate3d(0.7rem, -1.8rem, 0);
+    opacity: 0.85;
+  }
+}
+.ring {
+  animation: ping 8s cubic-bezier(0.2, 0.6, 0.3, 1) var(--dl, 0s) infinite;
+}
+@keyframes ping {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.6;
+  }
+  70%,
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+.float-chip.f1 {
+  animation: bob 6s ease-in-out infinite alternate;
+}
+.float-chip.f2 {
+  animation: bob 7s ease-in-out -2s infinite alternate;
+}
+@keyframes bob {
+  to {
+    transform: translate3d(0, -0.7rem, 0);
+  }
+}
+.beacon {
+  animation: beacon 2.6s ease-out infinite;
+}
+@keyframes beacon {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 176, 65, 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px rgba(245, 176, 65, 0);
+  }
+}
+.tl-item.current .tl-node {
+  animation: beacon 2.6s ease-out infinite;
+}
+.caret {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.scroll-cue .mouse::after {
+  animation: wheel 1.8s ease-in-out infinite;
+}
+@keyframes wheel {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  70%,
+  100% {
+    transform: translate3d(0, 0.8rem, 0);
+    opacity: 0;
+  }
+}
+
+/* ---------- Hover effects ---------- */
+.btn:hover::after {
+  transform: translateX(130%);
+  transition: transform 0.75s var(--ease);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 44px -8px rgba(34, 211, 238, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+.btn-ghost:hover {
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+  background: rgba(34, 211, 238, 0.1);
+  box-shadow: 0 0 28px -8px rgba(34, 211, 238, 0.6);
+}
+.card:hover::before,
+.card:focus-within::before {
+  animation: spin 3.5s linear infinite;
+}
+@keyframes spin {
+  to {
+    --a: 360deg;
+  }
+}
+.to-top:hover {
+  transform: translateY(-3px);
+}
+
+/* ---------- Mobile menu: staggered links ---------- */
+@media (max-width: 859.98px) {
+  .nav-menu .nav-link {
+    opacity: 0;
+    translate: 0 14px;
+    transition: opacity 0.4s, translate 0.45s var(--ease), color 0.25s;
+  }
+  .menu-open .nav-menu .nav-link {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: calc(var(--i, 0) * 55ms + 120ms), calc(var(--i, 0) * 55ms + 120ms), 0s;
+  }
+}
+
+/* ---------- Pause looping effects when the hero is off screen ---------- */
+[data-ambient="false"] *,
+[data-ambient="false"] *::before,
+[data-ambient="false"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Reduced motion: no movement, no looping, everything visible ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .js .reveal {
+    opacity: 1;
+  }
+  .ring,
+  .dot,
+  .caret,
+  .cursor-glow,
+  .grid-fx,
+  .float-chip {
+    display: none !important;
+  }
+  .nav-menu .nav-link {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* Parallax layers (js/animations.js sets --py; uses the independent "translate" property so keyframe transforms keep working) */
+[data-parallax] {
+  translate: 0 var(--py, 0px);
+}
